@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--nf-jakarta), var(--nf-bangla), ui-sans-serif, system-ui, sans-serif;
+  --font-bangla: var(--nf-bangla), var(--nf-jakarta), sans-serif;
+}
+
+@theme {
+  /* University of Barishal palette: navy #002147, gold #ffb606, flame #f85a40, teal & lime from the logo */
+  --color-ink-950: #020b1a;
+  --color-ink-900: #051329;
+  --color-ink-850: #081a35;
+  --color-ink-800: #0c2142;
+  --color-ink-700: #132c55;
+  --color-ink-600: #1d3a6b;
+
+  --color-brand-300: #ffd56e;
+  --color-brand-400: #ffc533;
+  --color-brand-500: #ffb606;
+  --color-brand-600: #e59f00;
+  --color-rose-brand: #f85a40;
+  --color-amber-brand: #ffb606;
+  --color-mint-brand: #0f9394;
+  --color-lime-brand: #a3b81a;
+  --color-navy-brand: #002147;
+
+  --animate-radar: radar 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-blink: blink 1.2s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.2s linear infinite;
+
+  @keyframes radar {
+    0% { transform: scale(0.6); opacity: 0.7; }
+    100% { transform: scale(2.4); opacity: 0; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -14px, 0); }
+  }
+  @keyframes blink {
+    0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+    40% { opacity: 1; transform: translateY(-3px); }
+  }
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+}
+
+@utility glass {
+  background-color: rgb(255 255 255 / 0.035);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(20px);
+}
+
+@utility bg-brand {
+  background-image: linear-gradient(120deg, #ffc533 0%, #ffb606 45%, #f85a40 100%);
+}
+
+@utility text-brand {
+  background-image: linear-gradient(120deg, #ffe08a 0%, #ffb606 45%, #f85a40 100%);
+  background-clip: text;
+  color: transparent;
+}
+
+@utility ring-brand {
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 20px 60px -20px rgb(255 182 6 / 0.45);
+}
+
+@utility skeleton {
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.04), rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.04));
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--color-ink-950);
+  color: #ececf3;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgb(255 182 6 / 0.4);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.12) transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-400);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

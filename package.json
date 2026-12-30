@@ -1,0 +1,19 @@
+{
+  "name": "bu-stranger",
+  "private": true,
+  "description": "Anonymous text & voice stranger chat (Bangla/English) + shareable Year Recap cards.",
+  "scripts": {
+    "setup": "npm install && npm --prefix backend install && npm --prefix frontend install",
+    "dev": "concurrently -k -n api,web -c magenta,cyan \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "test": "npm --prefix backend test",
+    "lint": "npm --prefix frontend run lint",
+    "typecheck": "npm --prefix backend run typecheck && npm --prefix frontend run typecheck",
+    "dev:lan": "node scripts/dev-lan.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "http-proxy": "^1.18.1",
+    "qrcode-terminal": "^0.12.0"
+  }
+}
